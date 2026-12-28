@@ -1,0 +1,84 @@
+const masallar = [
+  {
+    baslik: 'Keloğlan ve Dev',
+    ozet: 'Keloğlan, annesiyle birlikte yoksul bir hayat sürerken çıktığı yolculukta bir devle karşılaşır. Dev onu çeşitli sorularla sınar. Keloğlan zekâsı ve verdiği cevaplarla devin beğenisini kazanır. Devden aldığı üç narla evine döner. Narların içinden çıkan değerli taşlar sayesinde annesiyle birlikte yoksulluktan kurtulur.'
+  },
+  {
+    baslik: 'Altın Saçlı Kız',
+    ozet: 'Altın saçlarıyla tanınan genç bir kız, karşılaştığı zorluklar nedeniyle hayatını değiştirecek olayların içine sürüklenir. Yaşadığı güçlükleri aşmaya çalışırken cesaretini ve sabrını korur. Masal, iyilik ve kararlılığın önemini anlatır.'
+  },
+  {
+    baslik: 'Aslan Padişah ile Fare',
+    ozet: 'Güçlü bir aslan, küçük bir fareyi yakalar ancak ona zarar vermeden serbest bırakır. Bir süre sonra aslan bir tuzağa düşer. Küçük fare, aslanın yardımına koşarak tuzağın iplerini kemirir ve onu kurtarır. Böylece en küçük canlının bile büyük bir iyilik yapabileceği anlaşılır.'
+  },
+  {
+    baslik: 'Tombul Gözleme',
+    ozet: 'Pişirilen tombul bir gözleme, yenilmek istemediği için bulunduğu yerden kaçar. Yol boyunca çeşitli hayvanlarla karşılaşır ve onlardan kurtulmaya çalışır. Ancak karşılaştığı son hayvanın kurnazlığı karşısında zor durumda kalır. Masal, kendine aşırı güvenmenin sonuçlarını anlatır.'
+  },
+  {
+    baslik: 'Altın Top',
+    ozet: 'Bir kızın çok sevdiği altın topu, oyun oynarken suya düşer. Topunu geri alabilmek için beklenmedik bir yardım kabul eder. Ancak verdiği sözü yerine getirmek istemez. Yaşanan olaylar sonucunda söz vermenin ve verilen sözde durmanın önemi ortaya çıkar.'
+  },
+  {
+    baslik: 'Üç Turunçlar',
+    ozet: 'Bir şehzade, üç sihirli turuncu bulmak için uzun bir yolculuğa çıkar. Turunçların içinden çıkan genç kızların yaşayabilmesi için su gerekir. İlk iki turuncu yanlış yerde açtığı için içlerindeki kızlar kurtulamaz. Üçüncü turuncu suyun yanında açılır. Ancak şehzadenin kavuştuğu kızın yerine başka biri geçmeye çalışır. Gerçeğin ortaya çıkmasıyla sevenler yeniden kavuşur.'
+  },
+  {
+    baslik: 'Nardaniye Hanım',
+    ozet: 'Güzelliğiyle dikkat çeken Nardaniye Hanım, kendisini kıskanan bir kadının kötülükleriyle karşılaşır. Bu nedenle evinden uzaklaşmak zorunda kalır ve çeşitli zorluklar yaşar. Karşılaştığı insanların yardımıyla yaşamını sürdürmeye çalışır. Masalda kıskançlık, iyilik ve kötülük arasındaki mücadele ön plana çıkar.'
+  },
+  {
+    baslik: 'Zümrüdüanka Kuşu',
+    ozet: 'Bir padişahın küçük oğlu, çıktığı yolculukta yeraltındaki bir dünyaya ulaşır. Burada çeşitli tehlikeleri aşarak yardıma ihtiyacı olanları kurtarır. Ancak kardeşlerinin ihaneti nedeniyle yeryüzüne dönemez. Yavrularını koruduğu Zümrüdüanka Kuşu, yaptığı iyiliğin karşılığında ona yardım eder. Şehzade, kuşun sırtında yeniden yeryüzüne ulaşır.'
+  },
+  {
+    baslik: 'Kabak Gelin',
+    ozet: 'Kabak Gelin, alışılmışın dışında özellikleri nedeniyle çevresindeki insanların dikkatini çeker. Yaşadığı olaylar sırasında karşılaştığı güçlükleri aşmaya çalışır. Masalda dış görünüşe göre karar vermemek ve insanların gerçek değerini anlamak gibi düşünceler ön plana çıkar.'
+  },
+  {
+    baslik: 'Tuz Kadar Sevgi',
+    ozet: 'Bir baba, kızlarına kendisini ne kadar sevdiklerini sorar. Küçük kızı, babasını tuz kadar sevdiğini söyler. Baba bu cevabı değersiz bularak kızına kızar. Daha sonra tuzsuz yemekler yediğinde tuzun hayatındaki önemini fark eder. Böylece kızının sözleriyle anlatmak istediği sevgiyi anlar ve ona haksızlık ettiğini kabul eder.'
+  }
+];
+function kartlariOlustur() {
+  const alan = document.getElementById("masal-kutusu");
+  masallar.forEach(function(masal, i) {
+    alan.innerHTML += `<article class="masal-kart">
+      <div class="kapak">${masal.baslik}</div>
+      <button onclick="ozetAc(${i})">Özeti Oku</button>
+    </article>`;
+  });
+}
+function ekranAc(id) {
+  ["ana-ekran", "kitaplik-ekrani", "ozet-ekrani"].forEach(function(ad) {
+    document.getElementById(ad).style.display = ad === id ? "block" : "none";
+  });
+  window.scrollTo(0, 0);
+}
+function anaSayfaAc() { ekranAc("ana-ekran"); }
+function kitaplikAc() { ekranAc("kitaplik-ekrani"); }
+function hakkindaAc() {
+  anaSayfaAc();
+  document.getElementById("hakkinda").scrollIntoView({behavior:"smooth"});
+}
+function hosgeldinGoster() {
+  const mesaj = document.getElementById("hosgeldin-mesaji");
+  mesaj.style.display = mesaj.style.display === "block" ? "none" : "block";
+}
+function ozetAc(i) {
+  document.getElementById("ozet-basligi").textContent = masallar[i].baslik;
+  document.getElementById("ozet-metni").textContent = masallar[i].ozet;
+  ekranAc("ozet-ekrani");
+}
+function masalAra() {
+  const aranan = document.getElementById("arama").value.toLocaleLowerCase("tr-TR").trim();
+  let sayi = 0;
+  document.querySelectorAll(".masal-kart").forEach(function(kart) {
+    const ad = kart.querySelector(".kapak").textContent.toLocaleLowerCase("tr-TR");
+    kart.hidden = !ad.includes(aranan);
+    if (!kart.hidden) sayi++;
+  });
+  document.getElementById("arama-sonuc").textContent =
+    !aranan ? "" : sayi ? sayi + " masal bulundu." : "Masal bulunamadı.";
+}
+kartlariOlustur();

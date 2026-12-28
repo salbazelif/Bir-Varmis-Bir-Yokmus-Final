@@ -1,0 +1,93 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#FFF8F2;color:#783B50;font-family:Georgia,serif}
+header,footer{background:#D6A5B3;color:white;text-align:center;padding:25px}
+header h1{font-size:38px;margin:10px}
+nav{background:#F9E9ED;text-align:center;padding:18px}
+nav a{margin:0 15px;color:#783B50;cursor:pointer;text-decoration:none}
+nav a:hover{color:#A64D6A}
+main{max-width:1100px;margin:auto;padding:30px 20px;min-height:65vh}
+button{background:#A64D6A;color:white;border:0;border-radius:25px;padding:12px 22px;cursor:pointer;font-family:Georgia,serif}
+button:hover{background:#783B50}
+.karsilama{background:#E8DDF5;text-align:center;border-radius:20px;padding:30px}
+.karsilama p{line-height:1.8;max-width:650px;margin:20px auto}
+#hosgeldin-mesaji,#kitaplik-ekrani,#ozet-ekrani{display:none}
+#hosgeldin-mesaji{background:#FFF8F2;border-radius:15px;padding:18px;margin:20px auto}
+.kesfet-buton{display:block;margin:20px auto 0}
+.kitaplik-baslik{text-align:center;margin:25px}
+.arama-alani{display:flex;gap:10px;max-width:600px;margin:25px auto}
+#arama{flex:1;min-width:0;padding:12px;border:2px solid #D6A5B3;border-radius:25px}
+#arama-sonuc{text-align:center}
+.masal-kutusu{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.masal-kart{background:#F9E9ED;border-radius:18px;padding:18px;text-align:center}
+.masal-kart:hover{background:#E8DDF5}
+.kapak{height:200px;border-radius:15px;display:flex;align-items:center;justify-content:center;padding:20px;margin-bottom:15px;font-size:22px;font-weight:bold}
+.masal-kart:nth-child(5n+1) .kapak{background:#F4BE91}
+.masal-kart:nth-child(5n+2) .kapak{background:#F7E3A0}
+.masal-kart:nth-child(5n+3) .kapak{background:#B9D9B0}
+.masal-kart:nth-child(5n+4) .kapak{background:#E9BDD0}
+.masal-kart:nth-child(5n) .kapak{background:#D4C1E8}
+.ozet-kutusu{max-width:800px;margin:20px auto;background:#F9E9ED;border-radius:20px;padding:35px}
+#ozet-metni{line-height:2;font-size:18px}
+#hakkinda{background:#DCEEF7;padding:30px;border-radius:20px;text-align:center;margin-top:35px;line-height:1.8}
+[hidden]{display:none!important}
+footer a{cursor:pointer;text-decoration:underline}
+@media(max-width:800px){.masal-kutusu{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.masal-kutusu{grid-template-columns:1fr}.arama-alani{flex-direction:column}
+header h1{font-size:30px}}
+
+/* Final — masal analizleri */
+#analiz-ekrani{display:none}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 26px}
+nav a{margin:0}
+nav a:focus-visible,button:focus-visible{outline:3px solid #783B50;outline-offset:3px}
+.analiz-giris{background:#E8DDF5;text-align:center;padding:30px;border-radius:20px;margin-bottom:25px}
+.analiz-giris h2{font-size:32px;margin:0 0 14px}
+.analiz-giris p{max-width:740px;margin:0 auto;line-height:1.75}
+.analiz-kart{background:#F9E9ED;border:1px solid #E8CCD4;border-radius:20px;padding:24px;margin-bottom:24px}
+.analiz-kart h3{background:#E8DDF5;border-radius:12px;padding:16px 18px;margin:0 0 16px;font-size:22px}
+.analiz-kart p{font-size:17px;line-height:1.8;margin:0 0 16px}
+.analiz-kart figure{margin:20px 0 0;background:#FFF8F2;border-radius:14px;overflow:hidden;padding:12px}
+.analiz-kart img{display:block;width:100%;height:auto;border-radius:8px}
+.analiz-kart figcaption{text-align:center;font-size:14px;padding:12px 0 4px}
+.tablo-kaydir{overflow-x:auto;border-radius:12px;background:#FFF8F2}
+.analiz-tablo{width:100%;border-collapse:collapse;min-width:780px;text-align:left}
+.analiz-tablo th,.analiz-tablo td{padding:13px 12px;border-bottom:1px solid #E8CCD4;vertical-align:middle}
+.analiz-tablo thead th{background:#783B50;color:#FFF8F2}
+.analiz-tablo tbody tr:nth-child(even){background:#F9E9ED}
+.analiz-tablo td:nth-child(2),.analiz-tablo td:nth-child(3),.analiz-tablo td:nth-child(4){text-align:center;white-space:nowrap}
+.anahtar-etiketler{display:flex;flex-wrap:wrap;gap:6px}
+.anahtar-etiket{display:inline-block;background:#E8DDF5;color:#783B50;padding:5px 10px;border-radius:20px;font-size:14px}
+.analiz-kart .analiz-notu{font-size:14px;margin:14px 0 0}
+.masal-analiz-link{background:none;color:#783B50;font-size:16px;text-align:left;padding:0;border-radius:0;text-decoration:underline}
+.masal-analiz-link:hover{color:#A64D6A;background:none}
+.ozet-analizi{background:#FFF8F2;border-radius:14px;padding:18px;margin:20px 0}
+.ozet-analizi h3{margin:0 0 12px}
+.ozet-analizi p{line-height:1.6}
+@media(max-width:600px){.analiz-giris,.analiz-kart{padding:18px}.analiz-giris h2{font-size:27px}.analiz-kart h3{font-size:20px}.analiz-kart figure{padding:6px}.ozet-kutusu{padding:24px}}
+
+/* Final — Open Library API ve kitap keşfet */
+#kitap-kesfet-ekrani{display:none}
+.api-ikincil{background:#783B50}
+.api-ikincil:hover{background:#A64D6A}
+.api-form{display:grid;gap:12px;margin:0 0 20px}
+.api-form label{font-weight:bold}
+.api-arama-satir{display:flex;gap:12px}
+#api-arama{font-family:Georgia,serif;font-size:16px;color:#783B50;min-width:0;flex:1;padding:13px 17px;background:#FFF8F2;border:2px solid #D6A5B3;border-radius:25px}
+#api-arama:focus{outline:2px solid #783B50;outline-offset:2px}
+.api-dil{display:flex;align-items:center;gap:9px}
+.api-dil input{accent-color:#783B50;width:18px;height:18px}
+#api-durum{padding:13px 16px;border-radius:12px;background:#FFF8F2;line-height:1.5}
+#api-ara-buton:disabled{opacity:.65;cursor:wait}
+.api-sonuclar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.api-kitap{background:#FFF8F2;border:1px solid #E8CCD4;border-radius:16px;padding:16px;display:flex;flex-direction:column;min-width:0}
+.api-kapak{background:#E8DDF5;border-radius:10px;height:170px;display:flex;align-items:center;justify-content:center;padding:9px;color:#783B50;font-style:italic;text-align:center;overflow:hidden;margin-bottom:14px}
+.api-kapak img{width:auto;height:100%;max-width:100%;object-fit:contain;border-radius:5px;margin:0}
+.api-kitap h4{margin:0 0 10px;line-height:1.45;overflow-wrap:anywhere;font-size:18px}
+.api-kitap p{font-size:15px;line-height:1.5;margin:0 0 8px}
+.api-kitap .api-kitap-link{display:block;margin-top:auto;padding:10px 13px;border-radius:25px;text-decoration:none;color:#fff;background:#A64D6A;text-align:center;font-size:14px}
+.api-kitap-link:hover{background:#783B50}
+.api-bilgi a{color:#783B50;text-decoration:underline;font-weight:bold}
+.ozet-analizi button + button{margin:8px 0 0 8px}
+@media(max-width:800px){.api-sonuclar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.api-sonuclar{grid-template-columns:1fr}.api-arama-satir{flex-direction:column}.ozet-analizi button + button{margin:8px 0 0}}

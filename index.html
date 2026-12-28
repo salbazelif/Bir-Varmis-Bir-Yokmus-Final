@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bir Varmış Bir Yokmuş</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Bir Varmış Bir Yokmuş</h1>
+<p>Türk masallarının büyülü dünyası</p>
+</header>
+<nav>
+<a href="#ana" onclick="anaSayfaAc(); return false">Ana Sayfa</a>
+<a href="#masallar" onclick="kitaplikAc(); return false">Masallar</a>
+<a href="#analiz" onclick="analizAc(); return false">Masal Analizleri</a>
+<a href="#kitap-kesfet" onclick="kesfetAc(); return false">Kitap Keşfet</a>
+<a href="#hakkinda" onclick="hakkindaAc(); return false">Hakkında</a>
+</nav>
+<main>
+<div id="ana-ekran">
+<section class="karsilama">
+<img src="assets/masal-kralligi.jpg"
+     alt="Pastel masal krallığı ve şato"
+     style="width:100%;height:auto;display:block;border-radius:18px;margin-bottom:25px">
+
+<h2>Masal Dünyamıza Hoş Geldiniz!</h2>
+<p>Bir varmış, bir yokmuş... Evvel zaman içinde, kalbur saman içinde,
+uzak diyarlarda birbirinden farklı kahramanların yaşadığı masallar varmış.</p>
+<p>Türk masallarının büyülü dünyasını keşfetmeye hazır mısın?</p>
+<button onclick="hosgeldinGoster()">Tıkla</button>
+<div id="hosgeldin-mesaji">
+<h3>Merhaba!</h3>
+<p>Bir Varmış Bir Yokmuş'un masal dünyasına hoş geldin!</p>
+</div>
+<button class="kesfet-buton" onclick="kitaplikAc()">Masalları Keşfet</button>
+<button class="kesfet-buton api-ikincil" onclick="kesfetAc()">Yeni Kitaplar Keşfet</button>
+</section>
+<section id="hakkinda">
+<h2>Hakkımızda</h2>
+<p>Bir Varmış Bir Yokmuş, Türk halk masallarının kısa özetlerini bir araya getiren bir web sitesidir.
+Amacımız geleneksel masalları sade bir tasarımla okuyuculara sunmaktır.</p>
+</section>
+</div>
+<div id="kitaplik-ekrani">
+<button onclick="anaSayfaAc()">Ana Sayfaya Dön</button>
+<div class="kitaplik-baslik">
+<h2>Masal Kitaplığımız</h2>
+<p>Bir masal seç ve özetini okumaya başla.</p>
+</div>
+<form class="arama-alani" onsubmit="masalAra();return false">
+<input id="arama" type="search" placeholder="Masal adı yaz..." oninput="masalAra()">
+<button type="submit">Ara</button>
+</form>
+<p id="arama-sonuc"></p>
+<div id="masal-kutusu" class="masal-kutusu"></div>
+</div>
+<div id="ozet-ekrani">
+<div class="ozet-kutusu">
+<button onclick="kitaplikAc()">Kitaplığa Dön</button>
+<h2 id="ozet-basligi"></h2>
+<p id="ozet-metni"></p>
+<div id="ozet-analizi" class="ozet-analizi"></div>
+<button onclick="kitaplikAc()">Diğer Masalları Keşfet</button>
+</div>
+</div>
+<section id="analiz-ekrani" aria-labelledby="analiz-basligi">
+  <div class="analiz-giris">
+    <h2 id="analiz-basligi">Masal Analizleri</h2>
+    <p>Türk masallarının kelime dünyasını keşfet! Google Colab üzerinde Python ve doğal dil işleme (NLP) yöntemleriyle sitemizdeki 10 masal özeti incelendi.</p>
+  </div>
+  <div class="analiz-kart">
+    <h3>En Sık Kullanılan 20 Kelime</h3>
+    <p>Metinler temizlendikten sonra en sık kullanılan sözcükler sayıldı. “Küçük” 5, “iyilik” 3 kez kullanıldı.</p>
+    <figure><img src="assets/kelime_sikligi.png" alt="Colab çıktısı: Masallarda en çok kullanılan 20 kelimenin yatay çubuk grafiği"><figcaption>Google Colab • Kelime sıklığı</figcaption></figure>
+  </div>
+  <div class="analiz-kart">
+    <h3>Kelime Bulutu</h3>
+    <p>Kelime boyutları kullanım sıklığına göre değişiyor. Büyük sözcükler analizde daha sık görülen kelimeleri temsil ediyor.</p>
+    <figure><img src="assets/kelime_bulutu.png" alt="Colab çıktısı: masal özetlerinde tekrar eden sözcüklerin kelime bulutu"><figcaption>Google Colab • WordCloud</figcaption></figure>
+  </div>
+  <div class="analiz-kart">
+    <h3>Toplam ve Benzersiz Kelime Sayıları</h3>
+    <p>Üç Turunçlar 50 kelimeyle en uzun, Altın Saçlı Kız 28 kelimeyle en kısa özettir. Üç Turunçlar, temizlenmiş metinde 39 benzersiz kelimeyle öne çıkar.</p>
+    <figure><img src="assets/masal_karsilastirma.png" alt="Colab çıktısı: on masalın toplam ve temizlenmiş benzersiz kelime sayılarının karşılaştırılması"><figcaption>Google Colab • Masallar arası karşılaştırma</figcaption></figure>
+  </div>
+  <div class="analiz-kart">
+    <h3>Anahtar Kelimeler ve Masal İstatistikleri</h3>
+    <p>TF-IDF ile her masalı diğerlerinden ayıran beş anahtar kelime seçildi. Masal adına tıklayarak özetini okuyabilirsin.</p>
+    <div class="tablo-kaydir" tabindex="0" aria-label="Masal analizi sonuç tablosu">
+      <table class="analiz-tablo">
+        <thead><tr><th scope="col">Masal</th><th scope="col">Toplam kelime</th><th scope="col">Benzersiz kelime*</th><th scope="col">Çeşitlilik*</th><th scope="col">Anahtar kelimeler</th></tr></thead>
+        <tbody><tr>
+      <th scope="row"><button type="button" class="masal-analiz-link" onclick="ozetAc(0)">Keloğlan ve Dev</button></th>
+      <td>41</td><td>34</td><td>%91.89</td>
+      <td><div class="anahtar-etiketler"><span class="anahtar-etiket">birlikte</span><span class="anahtar-etiket">keloğlan</span><span class="anahtar-etiket">annesiyle</span><span class="anahtar-etiket">kazanır</span><span class="anahtar-etiket">kurtulur</span></div></td>
+    </tr>
+<tr>
+      <th scope="row"><button type="button" class="masal-analiz-link" onclick="ozetAc(1)">Altın Saçlı Kız</button></th>
+      <td>28</td><td>25</td><td>%100.00</td>
+      <td><div class="anahtar-etiketler"><span class="anahtar-etiket">çalışırken</span><span class="anahtar-etiket">değiştirecek</span><span class="anahtar-etiket">cesaretini</span><span class="anahtar-etiket">içine</span><span class="anahtar-etiket">kararlılığın</span></div></td>
+    </tr>
+<tr>
+      <th scope="row"><button type="button" class="masal-analiz-link" onclick="ozetAc(2)">Aslan Padişah ile Fare</button></th>
+      <td>41</td><td>28</td><td>%90.32</td>
+      <td><div class="anahtar-etiketler"><span class="anahtar-etiket">küçük</span><span class="anahtar-etiket">aslan</span><span class="anahtar-etiket">yapabileceği</span><span class="anahtar-etiket">yardımına</span><span class="anahtar-etiket">iplerini</span></div></td>
+    </tr>
+<tr>
+      <th scope="row"><button type="button" class="masal-analiz-link" onclick="ozetAc(3)">Tombul Gözleme</button></th>
+      <td>34</td><td>30</td><td>%100.00</td>
+      <td><div class="anahtar-etiketler"><span class="anahtar-etiket">istemediği</span><span class="anahtar-etiket">pişirilen</span><span class="anahtar-etiket">durumda</span><span class="anahtar-etiket">hayvanın</span><span class="anahtar-etiket">onlardan</span></div></td>
+    </tr>
+<tr>
+      <th scope="row"><button type="button" class="masal-analiz-link" onclick="ozetAc(4)">Altın Top</button></th>
+      <td>37</td><td>31</td><td>%100.00</td>
+      <td><div class="anahtar-etiketler"><span class="anahtar-etiket">alabilmek</span><span class="anahtar-etiket">durmanın</span><span class="anahtar-etiket">geri</span><span class="anahtar-etiket">getirmek</span><span class="anahtar-etiket">istemez</span></div></td>
+    </tr>
+<tr>
+      <th scope="row"><button type="button" class="masal-analiz-link" onclick="ozetAc(5)">Üç Turunçlar</button></th>
+      <td>50</td><td>39</td><td>%95.12</td>
+      <td><div class="anahtar-etiketler"><span class="anahtar-etiket">turuncu</span><span class="anahtar-etiket">başka</span><span class="anahtar-etiket">kızlar</span><span class="anahtar-etiket">kızların</span><span class="anahtar-etiket">sihirli</span></div></td>
+    </tr>
+<tr>
+      <th scope="row"><button type="button" class="masal-analiz-link" onclick="ozetAc(6)">Nardaniye Hanım</button></th>
+      <td>37</td><td>32</td><td>%100.00</td>
+      <td><div class="anahtar-etiketler"><span class="anahtar-etiket">arasındaki</span><span class="anahtar-etiket">nardaniye</span><span class="anahtar-etiket">mücadele</span><span class="anahtar-etiket">nedenle</span><span class="anahtar-etiket">uzaklaşmak</span></div></td>
+    </tr>
+<tr>
+      <th scope="row"><button type="button" class="masal-analiz-link" onclick="ozetAc(7)">Zümrüdüanka Kuşu</button></th>
+      <td>40</td><td>35</td><td>%94.59</td>
+      <td><div class="anahtar-etiketler"><span class="anahtar-etiket">ulaşır</span><span class="anahtar-etiket">yeryüzüne</span><span class="anahtar-etiket">dönemez</span><span class="anahtar-etiket">dünyaya</span><span class="anahtar-etiket">yeraltındaki</span></div></td>
+    </tr>
+<tr>
+      <th scope="row"><button type="button" class="masal-analiz-link" onclick="ozetAc(8)">Kabak Gelin</button></th>
+      <td>33</td><td>29</td><td>%96.67</td>
+      <td><div class="anahtar-etiketler"><span class="anahtar-etiket">insanların</span><span class="anahtar-etiket">anlamak</span><span class="anahtar-etiket">kabak</span><span class="anahtar-etiket">gelin</span><span class="anahtar-etiket">vermemek</span></div></td>
+    </tr>
+<tr>
+      <th scope="row"><button type="button" class="masal-analiz-link" onclick="ozetAc(9)">Tuz Kadar Sevgi</button></th>
+      <td>45</td><td>34</td><td>%94.44</td>
+      <td><div class="anahtar-etiketler"><span class="anahtar-etiket">baba</span><span class="anahtar-etiket">eder</span><span class="anahtar-etiket">babasını</span><span class="anahtar-etiket">kızının</span><span class="anahtar-etiket">hayatındaki</span></div></td>
+    </tr></tbody>
+      </table>
+    </div>
+    <p class="analiz-notu">* Benzersiz kelime sayısı ve çeşitlilik oranı, stopwords ve kısa sözcükler filtrelendikten sonra kalan kelimeler üzerinden hesaplanmıştır.</p>
+  </div>
+  <div class="analiz-kart">
+    <h3>Analiz Sonuçları ve Değerlendirme</h3>
+    <p>“Karşılaştığı”, “çalışır” ve “çıkar” kelimelerinin her biri dört kez kullanılmıştır. Bu sonuç, masal özetlerinde karakterlerin karşılaştığı olayların ve mücadelelerin önemli yer tuttuğunu düşündürmektedir. “İyilik” gibi kelimeler masalların değer aktarımıyla ilişkilendirilebilir.</p>
+    <p>TF-IDF yöntemi, her özetin ayırt edici sözcüklerini görünür kılar. Örneğin Keloğlan ve Dev’de “keloğlan” ve “annesiyle”; Aslan Padişah ile Fare’de “aslan” ve “yardımına”; Üç Turunçlar’da “turuncu” ve “sihirli” öne çıkar.</p>
+    <p>Altın Saçlı Kız, Tombul Gözleme, Altın Top ve Nardaniye Hanım'da temizlenmiş kelimelerin çeşitlilik oranı %100'dür. Bu oran, filtreleme sonrasında kalan sözcüklerin bu özetlerde tekrarlanmadığını ifade eder. Yüksek oran tek başına metin kalitesi anlamına gelmez; özetlerin kısa olması ve kelimelerin köklerine ayrılmaması sonuçları etkileyebilir.</p>
+    <p>Bu analizler, masalları yalnızca okumak yerine sözcük yapılarını ve ortak temalarını incelemeyi mümkün kılar. Grafiklerin renkleri mevcut sitenin krem, bordo ve pastel tonlarıyla uyumlu tutulmuştur.</p>
+    <button type="button" onclick="kitaplikAc()">Masalları Keşfet</button>
+  </div>
+</section>
+<section id="kitap-kesfet-ekrani" aria-labelledby="kesfet-baslik">
+  <div class="analiz-giris">
+    <h2 id="kesfet-baslik">Kitap Keşfet</h2>
+    <p>Masalların dünyasında yeni kitaplar bul! Open Library'nin canlı kitap kataloğunda masal adı veya anahtar kelime ile arama yapabilirsin.</p>
+  </div>
+  <div class="analiz-kart api-arama-karti">
+    <h3>Masal Kitapları Ara</h3>
+    <form id="api-arama-formu" class="api-form">
+      <label for="api-arama">Kitap adı veya anahtar kelime</label>
+      <div class="api-arama-satir">
+        <input id="api-arama" type="search" value="masal" maxlength="100" required placeholder="Örn. Keloğlan, Türk masalları">
+        <button id="api-ara-buton" type="submit">Kitap Ara</button>
+      </div>
+      <label class="api-dil"><input id="api-turkce" type="checkbox" checked> Yalnızca Türkçe kitaplar</label>
+    </form>
+    <p id="api-durum" role="status" aria-live="polite">Arama yaparak güncel kitap kayıtlarını keşfet.</p>
+    <div id="api-sonuclar" class="api-sonuclar"></div>
+  </div>
+  <div class="analiz-kart api-bilgi">
+    <h3>Open Library API Hakkında</h3>
+    <p>Open Library, kitap bilgilerine erişim sağlayan çevrimiçi bir kütüphane kataloğudur. Bu projede Search API kullanılarak kitap adı, yazar, ilk yayın yılı ve varsa kapak görseli alınır. Böylece sitemizdeki masal özetlerinin yanında kullanıcılar yeni kitaplar da keşfedebilir.</p>
+    <p>Veriler arama sırasında JavaScript <code>fetch()</code> ile JSON olarak alınır ve kitap kartlarına dönüştürülür. Sonuçlar katalog kayıtlarıdır; çevrimiçi tam metin erişimi garanti değildir.</p>
+    <a href="https://openlibrary.org/dev/docs/api/search" target="_blank" rel="noopener noreferrer">Open Library Search API dokümantasyonu</a>
+  </div>
+</section>
+</main>
+<footer>
+<p>Bir Varmış Bir Yokmuş | 2026</p>
+<p>Türk Masalları Derlemesi</p>
+<a onclick="anaSayfaAc()">Ana Sayfaya Dön</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
